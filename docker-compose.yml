@@ -32,6 +32,10 @@ services:
       MSSQL_PID: "Developer"
       MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?run scripts/bootstrap_sandbox.sh first}
       MSSQL_COLLATION: "Latin1_General_CI_AS"
+      # Cap SQL Server's own memory so it fits inside Docker Desktop's VM.
+      # Without it SQL Server sizes itself from the VM's RAM and gets killed
+      # (exit 137) when other containers need memory too.
+      MSSQL_MEMORY_LIMIT_MB: ${MSSQL_MEMORY_LIMIT_MB:-2048}
     ports:
       # Bound to localhost only, for SSMS / Azure Data Studio inspection.
       - "127.0.0.1:14330:1433"

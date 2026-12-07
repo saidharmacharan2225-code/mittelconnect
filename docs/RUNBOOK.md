@@ -218,6 +218,7 @@ SQL Server is also reachable from SSMS or Azure Data Studio on `127.0.0.1,14330`
 | `CONFIG ERROR: No master key found` | `secrets/master.key` missing or not mounted | Run `./scripts/bootstrap_sandbox.sh`; check `ls -l secrets/` |
 | `CONFIG ERROR: Cannot decrypt ...` | `.env` was encrypted with a different master key | Re-run bootstrap with `--force` and `docker compose down -v` |
 | `mssql` stays `unhealthy` | Less than 2 GB RAM for Docker, or no amd64 emulation on Apple Silicon | Raise Docker memory; enable Rosetta |
+| `mssql` exits with code 137 | Docker ran out of memory and killed SQL Server | Give Docker at least 4 GB (Windows/WSL 2: `memory=6GB` under `[wsl2]` in `%USERPROFILE%\.wslconfig`, then `wsl --shutdown`); stop other stacks; keep `MSSQL_MEMORY_LIMIT_MB` at 2048 |
 | `mssql-init` exits with code 1 | SQL Server slow to start | `docker compose up -d mssql-init` to retry |
 | `Login failed for user 'mc_reader'` | Database volume from an older bootstrap | `docker compose down -v`, then start again |
 | `Host '...' is not in security.allowed_host_suffixes` | SAP host missing from the allowlist | Add the host suffix in `config.yaml` |
